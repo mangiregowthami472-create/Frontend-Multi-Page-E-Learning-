@@ -1,0 +1,156 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - E-Learning Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="STYLE.css">
+
+</head>
+<body>
+    <header>
+        <h1>🎓 E-Learning Platform</h1>
+    </header>
+    
+    <nav>
+        <ul>
+            <li><a href="DASHBOARD.html" class="active">Dashboard</a></li>
+            <li><a href="COURSES.html">Courses</a></li>
+            <li><a href="QUIZ.html">Quiz</a></li>
+            <li><a href="ABOUT.html">Profile</a></li>
+        </ul>
+    </nav>
+    <div class="container mt-5">
+    <h2>Enter Your Details</h2>
+
+    <input type="text" id="name" placeholder="Enter Name" class="form-control mb-3">
+    <input type="email" id="email" placeholder="Enter Email" class="form-control mb-3">
+
+    <button onclick="saveUser()" class="btn btn-primary">Save</button>
+    </div>
+    <main>
+        <nav class="breadcrumb"></nav>
+        
+        <section class="dashboard-grid">
+            <div class="course-card">
+                <h2>HTML</h2>
+                <p>Structure your web pages.</p>
+                <progress value="75" max="100"></progress>
+                <span>75% Complete</span>
+                <br><br>
+               <a href="COURSES.html#html" class="btn btn-primary course-btn">Start Course</a>
+
+            </div>
+            <div class="course-card">
+                <h2>CSS</h2>
+                <p>Style and design your websites beautifully.</p>
+                <progress value="75" max="100"></progress>
+                <span>75% Complete</span>
+                <br><br>
+              <a href="COURSES.html#css" class="btn btn-primary course-btn">Start Course</a>
+            </div>
+            
+            <div class="course-card">
+                <h2>JAVASCRIPT</h2>
+                <p>Make your websites interactive.</p>
+                <progress value="40" max="100"></progress>
+                <span>40% Complete</span>
+                <br><br>
+             <a href="COURSES.html#js" class="btn btn-primary course-btn">Start Course</a>
+            </div>
+
+            <div class="course-card">
+                <h2>PYTHON</h2>
+                <p>Beginner-friendly language for web, AI.</p>
+                <progress value="75" max="100"></progress>
+                <span>75% Complete</span>
+                <br><br>
+                <a href="COURSES.html#python" class="btn btn-primary course-btn">Start Course</a>
+            </div>
+
+            <div class="course-card">
+                <h2>JAVA</h2>
+                <p>Learn Oop Concepts and collections.</p>
+                <progress value="75" max="100"></progress>
+                <span>75% Complete</span>
+                <br><br>
+                <a href="COURSES.html#java" class="btn btn-primary course-btn">Start Course</a>
+            </div>
+
+            <div class="course-card">
+                <h2>SQL</h2>
+                <p>Manage and query databases efficiently.</p>
+                <progress value="75" max="100"></progress>
+                <span>75% Complete</span>
+                <br><br>
+               <a href="COURSES.html#sql" class="btn btn-primary course-btn">Start Course</a>
+            </div>
+           
+        </section>
+    </main>
+    
+    <footer>
+        <p>&copy; 2026 E-Learning Platform. All rights reserved.</p>
+    </footer>
+
+    <script src="SCRIPT.js"></script>
+    
+    <script>
+function saveUser() {
+    const name = document.getElementById('name').value;
+    const email = document.getElementById('email').value;
+
+    const userData = {
+        name: name,
+        email: email,
+        completedCourses: [],
+        quizScores: {}
+    };
+const courseKeys = ["html", "css", "js", "python", "java", "sql"];
+    localStorage.setItem('eLearningUser', JSON.stringify(userData));
+
+    alert("Details saved successfully!"); // details saved
+}
+document.addEventListener("DOMContentLoaded", function () {
+
+    let data = JSON.parse(localStorage.getItem("courses")) || {};
+
+    const courseKeys = ["html", "css", "js", "python", "java", "sql"];
+
+    const cards = document.querySelectorAll(".course-card");
+
+    cards.forEach((card, index) => {
+
+        let progress = data[courseKeys[index]] || 0;
+
+        let btn = card.querySelector(".course-btn");
+
+        if (progress === 0) {
+            btn.textContent = "Start Course";
+        } 
+        else if (progress > 0 && progress < 100) {
+            btn.textContent = "Continue Course";
+        } 
+        else if (progress === 100) {
+            btn.textContent = "Completed";
+            btn.classList.remove("btn-primary");
+            btn.classList.add("btn-success");
+        }
+
+        let progressText = card.querySelector("span");
+        if (progressText) {
+            progressText.textContent =
+                progress === 100 ? "✅ Completed" : progress + "% Complete";
+        }
+
+        let progBar = card.querySelector("progress");
+        if (progBar) {
+            progBar.value = progress;
+        }
+
+    });
+});
+</script>
+</body>
+</html>

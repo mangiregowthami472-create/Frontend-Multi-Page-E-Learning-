@@ -1,0 +1,88 @@
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  font-family: "Segoe UI", sans-serif;
+}
+
+body {
+  background: #a5556a;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  height: 100vh;
+}
+.container {
+  width: 60%;
+  background: rgb(142, 170, 192);
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+  text-align: center;
+}
+
+#progressBar {
+  width: 100%;
+  background: #eee;
+  height: 8px;
+  border-radius: 5px;
+  margin-bottom: 20px;
+  overflow: hidden;
+}
+
+#progress {
+  height: 100%;
+  width: 0%;
+  background: linear-gradient(to right, #4CAF50, #00c6ff);
+  transition: width 0.5s ease-in-out;
+}
+
+#question {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+
+#options button {
+  width: 100%;
+  padding: 12px;
+  margin: 8px 0;
+  border: none;
+  border-radius: 8px;
+  background: #c28e44;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+#options button:hover {
+  background: #dfe6f1;
+}
+
+#timer {
+  margin-top: 15px;
+  font-weight: bold;
+  color: #ff4d4d;
+}
+
+button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  background: #4CAF50;
+  color: white;
+  border-radius: 6px;
+  cursor: pointer;
+}
+
+button:hover {
+  background: #45a049;
+}
+
+#difficulty {
+  font-weight: bold;
+  margin-bottom: 10px;
+}
+
+.result-card {
+  text-align: center;
+}

@@ -1,0 +1,31 @@
+body {
+  font-family: Arial;
+  padding: 20px;
+}
+
+#grid {
+  display: grid;
+  grid-template-columns: repeat(52, 20px);
+  gap: 4px;
+}
+
+.cell {
+  width: 15px;
+  height: 15px;
+  background: #ebedf0;
+  cursor: pointer;
+}
+
+.low { background: #c6e48b; }
+.medium { background: #7bc96f; }
+.high { background: #196127; }
+
+#tooltip {
+  position: absolute;
+  background: black;
+  color: white;
+  padding: 5px;
+  border-radius: 5px;
+  font-size: 12px;
+  display: none;
+}
